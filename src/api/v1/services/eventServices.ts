@@ -18,3 +18,13 @@ const events: Event[] = [
     {id: 3, name: "Web Dev Workshop", date: "2025-02-10T10:00:00.000Z", capacity: 30, registrationCount: 30}
 ];
 
+/**
+ * Gets a list of all the events, as well as a total count.
+ * @returns {Object} An object that contains the total count, and an array of all events.
+ */
+export const getAllEvents = () => {
+    return {
+        count: events.length,
+        events: events
+    };
+};
