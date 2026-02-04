@@ -28,3 +28,12 @@ export const getAllEvents = () => {
         events: events
     };
 };
+
+/**
+ * Gets a specific event by its ID.
+ * @param id - The numeric ID of the event to search for.
+ * @returns The specific event object, or undefined if not found.
+ */
+export const getEventWithId = (id: number): Event | undefined => {
+    return events.find(event => event.id === id);
+};
