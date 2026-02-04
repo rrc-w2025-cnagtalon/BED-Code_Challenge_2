@@ -20,3 +20,16 @@ export const getEventWithId = (req: Request<{id: string}>, res: Response) => {
 
     res.status(HTTP_STATUS.OK).json(event)
 };
+
+export const getEventPopularity = (req: Request<{id: string}>, res: Response) => {
+    const id = parseInt(req.params.id);
+    const eventStatistics = eventService.getEventPopularity(id);
+
+    if (!eventStatistics) {
+        return res.status(HTTP_STATUS.NOT_FOUND).json({
+            message: `Event ${id}'s popularity could not be found.`
+        });
+    }
+
+    res.status(HTTP_STATUS.OK).json(eventStatistics);
+}
