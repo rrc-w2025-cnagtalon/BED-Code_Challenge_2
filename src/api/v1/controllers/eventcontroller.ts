@@ -5,7 +5,7 @@ import {HTTP_STATUS} from '../../../constants/httpConstants';
 export const getAllEvents = (req: Request, res: Response) => {
     const data = eventService.getAllEvents()
     res.status(HTTP_STATUS.OK).json(data);
-}
+};
 
 // adding the angled brackets tells typescript that the req param will use a specific type.
 export const getEventWithId = (req: Request<{id: string}>, res: Response) => {

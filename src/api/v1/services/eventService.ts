@@ -37,3 +37,40 @@ export const getAllEvents = () => {
 export const getEventWithId = (id: number): Event | undefined => {
     return events.find(event => event.id === id);
 };
+
+/**
+ * Gets a specific event by its ID, and calculates its popularity score.
+ * @param id - The numeric ID of the event to search for.
+ * @returns The specific event;s id, name, popularity score & tier.
+ */
+export const getEventPopularity = (id: number) => {
+    //try to find the event
+    const event = events.find(event => event.id === id);
+
+    // if it cant find the event, return undefined
+    if (!event) return undefined;
+
+    //if capacity is 0, the score is 0. Else, calculate the score.
+    const popularityScore = event.capacity === 0
+        ? 0
+        // registration count / capacity * 100. rounded to one decimal spot, then converted back to number.
+        : Number(((event.registrationCount / event.capacity) * 100).toFixed(1))
+
+    //using ternary operator to determine the popularity tiers
+    const popularityTier = (popularityScore >= 90)
+        ? "Hot"
+        : popularityScore >= 70
+            ? "Popular"
+            : popularityScore >= 50
+                ? "Moderate"
+                : popularityScore >= 25
+                    ? "Building"
+                    : "New";
+
+    return {
+        id: event.id,
+        name: event.name,
+        popularityScore,
+        popularityTier
+    };
+};
